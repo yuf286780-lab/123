@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>😂 搞怪人物鉴赏馆 · 奇葩三人组上线 😂</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap');
+        
+        :root {
+            --pink: #ff2d95;
+            --yellow: #ffe600;
+            --purple: #9b4dff;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Noto Sans SC', 'Comic Neue', sans-serif;
+            background: linear-gradient(135deg, #fff3e0 0%, #f8bbd0 100%);
+            color: #222;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            color: white;
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '🤪👀🤪';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            font-size: 80px;
+            opacity: 0.15;
+            animation: float 8s infinite linear;
+        }
+        
+        header h1 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3.8rem;
+            text-shadow: 
+                6px 6px 0 #ffe600,
+                -3px -3px 0 #00ffcc;
+            margin-bottom: 15px;
+            animation: shake 1.5s infinite;
+        }
+        
+        header p {
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .nav a {
+            background: white;
+            color: var(--pink);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.3rem;
+            box-shadow: 0 8px 0 #222;
+            transition: all 0.3s;
+        }
+        
+        .nav a:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 0 #222;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .character {
+            background: white;
+            border-radius: 30px;
+            padding: 35px;
+            margin-bottom: 60px;
+            box-shadow: 25px 25px 0 var(--yellow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .character::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #ffe600 0%, transparent 70%);
+            opacity: 0.3;
+            animation: spin 20s linear infinite;
+        }
+        
+        .character h2 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3rem;
+            color: var(--pink);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .intro {
+            font-size: 1.45rem;
+            background: #fff0f5;
+            padding: 30px;
+            border-radius: 20px;
+            border: 8px dashed var(--purple);
+            margin-bottom: 35px;
+            position: relative;
+        }
+        
+        .intro::after {
+            content: '😂';
+            position: absolute;
+            bottom: -20px;
+            right: 30px;
+            font-size: 80px;
+            opacity: 0.2;
+        }
+        
+        .photos-title {
+            font-size: 2rem;
+            color: var(--purple);
+            text-align: center;
+            margin: 30px 0 20px;
+            position: relative;
+        }
+        
+        .photos-title::after {
+            content: '📸✨📸';
+            position: absolute;
+            right: 50%;
+            transform: translateX(50%);
+            font-size: 1.8rem;
+        }
+        
+        .photo-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .photo-card {
+            background: #fff;
+            border: 6px solid #222;
+            border-radius: 20px;
+            width: 320px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 10px 10px 0 #222;
+        }
+        
+        .photo-card:hover {
+            transform: rotate(8deg) scale(1.08);
+            box-shadow: 20px 20px 0 var(--pink);
+        }
+        
+        .photo-placeholder {
+            height: 260px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #222;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-placeholder::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9);
+            padding: 4px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+        
+        footer {
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-5px); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(30px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--yellow);
+            color: #222;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transform: rotate(15deg);
+            box-shadow: 5px 5px 0 #222;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>搞怪人物鉴赏馆</h1>
+        <p>三位究极奇葩选手已就位！<br>人妻鉴赏家 × 叫练 × 全图试吃员 —— 笑到喷饭警告！🤣</p>
+        
+        <div class="nav">
+            <a href="#char1">👰 人妻鉴赏家</a>
+            <a href="#char2">🍹 叫练</a>
+            <a href="#char3">👅 全图试吃员</a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- 人物1 -->
+        <div class="character" id="char1">
+            <div class="badge">NO.1 人妻鉴赏家</div>
+            <h2>👰 他自称「人妻鉴赏家」👰</h2>
+            <div class="intro">
+                他自称“人妻鉴赏家”，但实际上只是个容易被温柔击倒的普通人。<br>
+                看到别人忙里忙外、井井有条的人妻气质，他就忍不住肃然起敬，甚至产生一种“这才是人生赢家”的错觉。<br>
+                朋友都说他审美清奇，他却一本正经地解释：这叫成熟魅力，不懂别乱说！
+            </div>
+            
+            <div class="photos-title">以下是人妻鉴赏家照片（官方打码版）</div>
+            <div class="photo-grid">
+                <div class="photo-card">
+                  <img src="images/avatar1.jpg" 
+     style="width:100%;height:100%;object-fit:cover;border-radius:15px;">
+                    <p>这是他本人<br>（已开启羞耻模式）</p>
+                </div>
+                <div class="photo-card">
+                    <img src="images/avatar2.jpg" 
+     style="width:100%;height:100%;object-fit:cover;border-radius:15px;">
+                    <p>经典军装暴走表情包<br>鉴赏家灵魂附体</p>
+                </div>
+                <div class="photo-card">
+                    <img src="images/avatar3.jpg" 
+     style="width:100%;height:100%;object-fit:cover;border-radius:15px;">
+                    <p>持枪版·高能预警<br>“这才是成熟魅力”</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 人物2 -->
+        <div class="character" id="char2">
+            <div class="badge">NO.2 叫练</div>
+            <h2>🍹 自称「叫练」🍹</h2>
+            <div class="intro">
+                自称“叫练”，但从不教人，只教自己怎么赢。<br>
+                日常爱好吃鸡落地先找雪碧，补给全靠气泡续命。<br>
+                喝一口思路清晰，喝两口操作封神，喝三口开始怀疑自己是马，顺便啃两口草冷静一下。
+            </div>
+            
+            <div class="photos-title">以下是叫练照片（加勒比海马同款）</div>
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="images/avatar4.jpg" 
+     style="width:100%;height:100%;object-fit:cover;border-radius:15px;">
+                    <p>日常吃鸡选手</p>
+                </div>
+                <div class="photo-card">
+                    <img src="images/avatar5.jpg" 
+     style="width:100%;height:100%;object-fit:cover;border-radius:15px;">
+                    <p>雪碧续命中……</p>
+                </div>
+                <div class="photo-card">
+                   <img src="images/avatar6.jpg" 
+     style="width:100%;height:100%;object-fit:cover;border-radius:15px;">
+                    <p>你不是疯子就是天才<br>（经典名场面）</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 人物3 -->
+        <div class="character" id="char3">
+            <div class="badge">NO.3 全图试吃员</div>
+            <h2>👅 天生「喜欢舔」的奇葩选手 👅</h2>
+            <div class="intro">
+                天生“喜欢舔”的奇葩选手，看见什么都想试一口——钩子要舔，要亲自尝尝咸不咸。<br>
+                别人避之不及，他主动上前，堪称“全图试吃员”。<br>
+                <strong>名言：</strong>不试一下，怎么知道钩香不香？
+            </div>
+            
+            <div class="photos-title">以下是全图试吃员照片（重口味警告）</div>
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="images/avatar7.jpg" 
+     style="width:100%;height:100%;object-fit:cover;border-radius:15px;">
+                    <p>专业试吃装备已就位</p>
+                </div>
+                <div class="photo-card">
+                    <img src="images/avatar8.jpg" 
+     style="width:100%;height:100%;object-fit:cover;border-radius:15px;">="西瓜泳裤肌肉哥">🍉</div>
+                    <p>全图试吃进行中<br>（？？？）</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <footer>
+        <p>🌟 恭喜你刷完三位奇葩！人生因为他们而更加搞笑！ 🌟</p>
+        <p>数据来源：《人物简介.pdf》 · 网页由 Grok 纯手工搞怪制作 · 快截图发群里一起笑！🤣</p>
+        <p style="margin-top: 20px; font-size: 1.1rem; opacity: 0.8;">提示：把 PDF 里的截图替换到上面的占位框里，效果会更爆笑哦～</p>
+    </footer>
+
+    <script>
+        // 小彩蛋：点击照片卡片会随机喷一句搞笑弹幕
+        document.querySelectorAll('.photo-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const messages = [
+                    "哈哈哈太真实了！😂",
+                    "这审美绝了！🤪",
+                    "雪碧我干了！你呢？🥤",
+                    "钩子真香！👅",
+                    "成熟魅力yyds！👏",
+                    "我也是马！🐴"
+                ];
+                const msg = document.createElement('div');
+                msg.textContent = messages[Math.floor(Math.random() * messages.length)];
+                msg.style.position = 'fixed';
+                msg.style.left = Math.random() * 80 + 10 + '%';
+                msg.style.top = '30%';
+                msg.style.fontSize = '2rem';
+                msg.style.color = '#ff2d95';
+                msg.style.zIndex = '9999';
+                msg.style.animation = 'float 2s forwards';
+                document.body.appendChild(msg);
+                
+                setTimeout(() => msg.remove(), 2000);
+            });
+        });
+        
+        console.log('%c✅ 搞怪人物鉴赏馆加载完成！快去群里炫耀吧~', 'color:#ff2d95;font-size:18px;font-weight:bold');
+    </script>
+</body>
+</html>
